@@ -5,6 +5,7 @@ declare global {
       listDirectory: (path: string, showHidden: boolean) => Promise<any[]>;
       getFileInfo: (path: string) => Promise<any>;
       getDrives: () => Promise<any[]>;
+      getCloudFolders: () => Promise<any[]>;
       createFolder: (parent: string, name: string) => Promise<string>;
       createFile: (parent: string, name: string) => Promise<string>;
       renameItem: (path: string, newName: string) => Promise<string>;
@@ -22,6 +23,7 @@ export const api = {
   listDirectory: (path: string, showHidden: boolean) => window.clearchives.listDirectory(path, showHidden),
   getFileInfo: (path: string) => window.clearchives.getFileInfo(path),
   getDrives: () => window.clearchives.getDrives(),
+  getCloudFolders: () => window.clearchives.getCloudFolders(),
   createFolder: (parent: string, name: string) => window.clearchives.createFolder(parent, name),
   createFile: (parent: string, name: string) => window.clearchives.createFile(parent, name),
   renameItem: (path: string, newName: string) => window.clearchives.renameItem(path, newName),

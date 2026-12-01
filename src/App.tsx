@@ -57,6 +57,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [disks, setDisks] = useState<DiskInfo[]>([]);
+  const [cloudFolders, setCloudFolders] = useState<{ name: string; path: string }[]>([]);
   const [quickPaths, setQuickPaths] = useState<string[]>([]);
   const [recents, setRecents] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -95,6 +96,7 @@ export default function App() {
         const home = await api.getHomeDir();
         const d = await api.getDrives();
         setDisks(d);
+        try { setCloudFolders(await api.getCloudFolders()); } catch {}
         setQuickPaths([home]);
         await loadDir(home);
       } catch (e: any) {
@@ -306,6 +308,7 @@ export default function App() {
         <Sidebar
           quickPaths={quickPaths}
           disks={disks}
+          cloudFolders={cloudFolders}
           favorites={favorites}
           recents={recents}
           currentPath={currentPath}

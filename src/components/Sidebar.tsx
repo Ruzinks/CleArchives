@@ -1,9 +1,10 @@
-import { Home, Star, Clock, HardDrive, Trash2, X } from "lucide-react";
+import { Home, Star, Clock, HardDrive, Trash2, X, Cloud } from "lucide-react";
 import type { DiskInfo } from "../types";
 
 interface SidebarProps {
   quickPaths: string[];
   disks: DiskInfo[];
+  cloudFolders: { name: string; path: string }[];
   favorites: string[];
   recents: string[];
   currentPath: string;
@@ -18,7 +19,7 @@ function label(p: string) {
 }
 
 export function Sidebar(props: SidebarProps) {
-  const { quickPaths, disks, favorites, recents, currentPath, onNavigate, onRemoveFavorite } = props;
+  const { quickPaths, disks, cloudFolders, favorites, recents, currentPath, onNavigate, onRemoveFavorite } = props;
   return (
     <aside className="sidebar">
       <section className="sidebar-section">
@@ -48,6 +49,21 @@ export function Sidebar(props: SidebarProps) {
             title={d.mount_point}
           >
             <HardDrive size={16} /> <span>{d.name || d.mount_point}</span>
+          </button>
+        ))}
+      </section>
+
+      <section className="sidebar-section">
+        <h3>Nube</h3>
+        {cloudFolders.length === 0 && <div className="sidebar-empty">Sin carpetas de nube detectadas</div>}
+        {cloudFolders.map((c) => (
+          <button
+            key={c.path}
+            className={`sidebar-item ${currentPath === c.path ? "active" : ""}`}
+            onClick={() => onNavigate(c.path)}
+            title={c.path}
+          >
+            <Cloud size={16} /> <span>{c.name}</span>
           </button>
         ))}
       </section>

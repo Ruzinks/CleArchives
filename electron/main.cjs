@@ -122,6 +122,36 @@ function getDrives() {
   }));
 }
 
+function getCloudFolders() {
+  const home = process.env.USERPROFILE || process.env.HOME || "";
+  const candidates = [];
+  const bases = [home];
+  // common names
+  const names = [
+    "OneDrive", "OneDrive - Personal", "OneDrive - Empresa",
+    "Dropbox", "Google Drive", "My Drive", "iCloudDrive", "iCloud Drive"
+  ];
+  for (const base of bases) {
+    if (!base) continue;
+    for (const n of names) {
+      const p = path.join(base, n);
+      try { if (fs.existsSync(p) && fs.statSync(p).isDirectory()) candidates.push({ name: n, path: p }); } catch {}
+    }
+    // scan home for OneDrive* / Dropbox* / Google Drive*
+    try {
+      for (const e of fs.readdirSync(base, { withFileTypes: true })) {
+        if (!e.isDirectory()) continue;
+        const n = e.name;
+        if (/^onedrive/i.test(n) || /^dropbox/i.test(n) || /google.*drive/i.test(n) || /icloud/i.test(n)) {
+          const p = path.join(base, n);
+          if (!candidates.some((c) => c.path === p)) candidates.push({ name: n, path: p });
+        }
+      }
+    } catch {}
+  }
+  return candidates;
+}
+
 function isProtected(p) {
   const s = p.toLowerCase();
   if (/^[a-z]:\\?$/i.test(p.replace(/\//g, "\\"))) return true;
@@ -311,6 +341,7 @@ app.whenReady().then(() => {
   ipcMain.handle("fs:deleteItems", async (_e, { paths, useTrash }) => { await deleteItems(paths, !!useTrash); return true; });
   ipcMain.handle("fs:openPath", async (_e, { path: p }) => { await shell.openPath(p); return true; });
   ipcMain.handle("fs:searchFiles", async (_e, { root, filter }) => searchFiles(root, filter || {}));
+  ipcMain.handle("fs:getCloudFolders", async () => getCloudFolders());
 
   createWindow();
   app.on("activate", () => {

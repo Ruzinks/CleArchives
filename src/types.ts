@@ -9,6 +9,11 @@ export interface FileEntry {
   extension: string | null;
 }
 
+export interface CloudFolder {
+  name: string;
+  path: string;
+}
+
 export interface DiskInfo {
   name: string;
   mount_point: string;

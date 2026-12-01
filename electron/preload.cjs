@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld("clearchives", {
   listDirectory: (path, showHidden) => ipcRenderer.invoke("fs:listDirectory", { path, showHidden }),
   getFileInfo: (path) => ipcRenderer.invoke("fs:getFileInfo", { path }),
   getDrives: () => ipcRenderer.invoke("fs:getDrives"),
+  getCloudFolders: () => ipcRenderer.invoke("fs:getCloudFolders"),
   createFolder: (parent, name) => ipcRenderer.invoke("fs:createFolder", { parent, name }),
   createFile: (parent, name) => ipcRenderer.invoke("fs:createFile", { parent, name }),
   renameItem: (path, newName) => ipcRenderer.invoke("fs:renameItem", { path, newName }),
